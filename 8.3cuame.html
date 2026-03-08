@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>❤️Mừng ngày 8/3❤️</title>
+  <!-- Import font Dancing Script -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #ffd6e7; /* nền hồng pastel */
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    /* Trái tim nhỏ bay */
+    .heart {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      animation: floatUp linear forwards;
+      opacity: 1;
+    }
+    .heart svg {
+      width: 100%;
+      height: 100%;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-100vh); opacity: 0; }
+    }
+
+    /* Trái tim to ở giữa */
+    .big-heart {
+      width: 300px; /* to hơn */
+      height: auto;
+      opacity: 0;
+      animation: fadeIn 3s forwards;
+    }
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: scale(0.5); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Dòng chữ chúc mừng */
+    .message {
+      font-family: 'Dancing Script', cursive;
+      font-weight: 700; /* in đậm */
+      font-size: 52px;
+      color: #b22222; /* đỏ đậm hơn */
+      white-space: nowrap;
+      overflow: hidden;
+      width: 0; /* bắt đầu ẩn */
+      animation: revealText 3s steps(40, end) forwards; /* nhanh hơn */
+      margin-top: 20px;
+      text-align: center;
+    }
+    @keyframes revealText {
+      from { width: 0; }
+      to { width: 25ch; } /* vừa đủ cho dòng chữ mới */
+    }
+
+    /* Dòng chữ phụ */
+    .sub-message {
+      font-family: 'Dancing Script', cursive;
+      font-weight: 700;
+      font-size: 40px;
+      color: #8b0000; /* đỏ đậm hơn nữa */
+      margin-top: 10px;
+      opacity: 0;
+      animation: fadeInSub 2s forwards;
+      animation-delay: 3s; /* xuất hiện sau khi dòng chính hiện xong */
+    }
+    @keyframes fadeInSub {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Rung nhẹ */
+    @keyframes shake {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-2px, 0); }
+      50% { transform: translate(2px, 0); }
+      75% { transform: translate(-2px, 0); }
+      100% { transform: translate(0, 0); }
+    }
+    .shake { animation: shake 0.2s; }
+  </style>
+</head>
+<body>
+  <!-- Trái tim to SVG -->
+  <svg class="big-heart" viewBox="0 0 32 29.6">
+    <defs>
+      <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#ff4d6d;stop-opacity:1" />
+        <stop offset="100%" style="stop-color:#ff99ac;stop-opacity:1" />
+      </linearGradient>
+    </defs>
+    <path d="M23.6,0c-3.4,0-6.4,2.1-7.6,5.1C14.8,2.1,11.8,0,8.4,0
+             C3.8,0,0,3.8,0,8.4c0,9.3,16,21.2,16,21.2s16-11.9,16-21.2
+             C32,3.8,28.2,0,23.6,0z" fill="url(#grad)" />
+  </svg>
+
+  <!-- Dòng chữ chính -->
+  <div class="message">❤️Cảm ơn mẹ vì tất cả❤️</div>
+  <!-- Dòng chữ phụ -->
+  <div class="sub-message">Con yêu mẹ nhiều lắm</div>
+
+<script>
+  const HEART_COUNT = 3;
+
+  function playPopSound() {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(600, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(100, ctx.currentTime + 0.2);
+
+    gain.gain.setValueAtTime(0.2, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.2);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start();
+    osc.stop(ctx.currentTime + 0.2);
+  }
+
+  function createHeart(x = null, y = null) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+
+    const size = Math.random() * 20 + 20;
+    heart.style.width = size + "px";
+    heart.style.height = size + "px";
+
+    const posX = x !== null ? x : Math.random() * window.innerWidth;
+    const posY = y !== null ? y : window.innerHeight - size;
+    heart.style.left = posX + "px";
+    heart.style.top = posY + "px";
+
+    const duration = Math.random() * 3 + 3;
+    heart.style.animationDuration = duration + "s";
+
+    // SVG trái tim nhỏ
+    heart.innerHTML = `
+      <svg viewBox="0 0 32 29.6">
+        <path d="M23.6,0c-3.4,0-6.4,2.1-7.6,5.1C14.8,2.1,11.8,0,8.4,0
+                 C3.8,0,0,3.8,0,8.4c0,9.3,16,21.2,16,21.2s16-11.9,16-21.2
+                 C32,3.8,28.2,0,23.6,0z" fill="url(#grad)" />
+      </svg>
+    `;
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => { heart.remove(); }, duration * 1000);
+  }
+
+  setInterval(() => {
+    for (let i = 0; i < HEART_COUNT; i++) {
+      createHeart();
+    }
+  }, 800);
+
+  document.addEventListener("click", (e) => {
+    for (let i = 0; i < HEART_COUNT * 2; i++) {
+      createHeart(e.clientX, e.clientY);
+    }
+    playPopSound();
+
+    document.body.classList.add("shake");
+    setTimeout(() => { document.body.classList.remove("shake"); }, 200);
+  });
+</script>
+</body>
+</html>
